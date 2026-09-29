@@ -1,0 +1,772 @@
+[
+ {
+  "name": "ProxyMode",
+  "desc": " Proxy operating mode. 0 - proxy in the active mode 1 - proxy in the passive mode",
+  "mandatory": "no",
+  "range": "",
+  "default": "ProxyMode=0"
+ },
+ {
+  "name": "Server",
+  "desc": " If ProxyMode is set to active mode: If ProxyMode is set to passive mode:",
+  "mandatory": "yes",
+  "range": "",
+  "default": "Server="
+ },
+ {
+  "name": "Hostname",
+  "desc": " Unique, case sensitive Proxy name. Make sure the Proxy name is known to the server! Value is acquired from HostnameItem if undefined.",
+  "mandatory": "no",
+  "range": "",
+  "default": "Hostname="
+ },
+ {
+  "name": "HostnameItem",
+  "desc": " Item used for generating Hostname if it is undefined. Ignored if Hostname is defined.",
+  "mandatory": "no",
+  "range": "",
+  "default": "HostnameItem=system.hostname"
+ },
+ {
+  "name": "ListenPort",
+  "desc": " Listen port for trapper.",
+  "mandatory": "no",
+  "range": "1024-32767",
+  "default": "ListenPort=10051"
+ },
+ {
+  "name": "SourceIP",
+  "desc": " Source IP address for outgoing connections.",
+  "mandatory": "no",
+  "range": "",
+  "default": "SourceIP="
+ },
+ {
+  "name": "LogType",
+  "desc": " Specifies where log messages are written to:",
+  "mandatory": "no",
+  "range": "",
+  "default": "LogType=file"
+ },
+ {
+  "name": "LogFile",
+  "desc": " Log file name for LogType 'file' parameter.",
+  "mandatory": "yes, if LogType is set to file, otherwise no",
+  "range": "",
+  "default": "LogFile="
+ },
+ {
+  "name": "LogFileSize",
+  "desc": " Maximum size of log file in MB. 0 - disable automatic log rotation.",
+  "mandatory": "no",
+  "range": "0-1024",
+  "default": "LogFileSize=1"
+ },
+ {
+  "name": "DebugLevel",
+  "desc": " Specifies debug level: 0 - basic information about starting and stopping of Zabbix processes 1 - critical information 2 - error information 3 - warnings 4 - for debugging (produces lots of information) 5 - extended debugging (produces even more information)",
+  "mandatory": "no",
+  "range": "0-5",
+  "default": "DebugLevel=3"
+ },
+ {
+  "name": "EnableRemoteCommands",
+  "desc": "",
+  "mandatory": "no",
+  "range": "",
+  "default": "EnableRemoteCommands=0"
+ },
+ {
+  "name": "LogRemoteCommands",
+  "desc": "",
+  "mandatory": "no",
+  "range": "",
+  "default": "LogRemoteCommands=0"
+ },
+ {
+  "name": "PidFile",
+  "desc": " Name of PID file.",
+  "mandatory": "no",
+  "range": "",
+  "default": "PidFile=/tmp/zabbix_proxy.pid"
+ },
+ {
+  "name": "SocketDir",
+  "desc": " IPC socket directory.",
+  "mandatory": "no",
+  "range": "",
+  "default": "SocketDir=/tmp"
+ },
+ {
+  "name": "DBHost",
+  "desc": " Database host name. If set to localhost, socket is used for MySQL. If set to empty string, socket is used for PostgreSQL. If set to empty string, the Net Service Name connection method is used to connect to Oracle database; also see the TNS_ADMIN environment variable to specify the directory where the tnsnames.ora file is located.",
+  "mandatory": "no",
+  "range": "",
+  "default": "DBHost=localhost"
+ },
+ {
+  "name": "DBName",
+  "desc": " Database name. For SQLite3 path to database file must be provided. DBUser and DBPassword are ignored. If the Net Service Name connection method is used to connect to Oracle database, specify the service name from the tnsnames.ora file or set to empty string; also see the TWO_TASK environment variable if DBName is set to empty string. Warning: do not attempt to use the same database Zabbix server is using.",
+  "mandatory": "yes",
+  "range": "",
+  "default": "DBName="
+ },
+ {
+  "name": "DBSchema",
+  "desc": " Schema name. Used for PostgreSQL.",
+  "mandatory": "no",
+  "range": "",
+  "default": "DBSchema="
+ },
+ {
+  "name": "DBUser",
+  "desc": " Database user. Ignored for SQLite. DBUser=",
+  "mandatory": "",
+  "range": "",
+  "default": "DBUser="
+ },
+ {
+  "name": "DBPassword",
+  "desc": " Database password. Ignored for SQLite. Comment this line if no password is used.",
+  "mandatory": "no",
+  "range": "",
+  "default": "DBPassword="
+ },
+ {
+  "name": "DBSocket",
+  "desc": " Path to MySQL socket.",
+  "mandatory": "no",
+  "range": "",
+  "default": "DBSocket="
+ },
+ {
+  "name": "AllowUnsupportedDBVersions",
+  "desc": " Allow proxy to work with unsupported database versions.",
+  "mandatory": "no",
+  "range": "",
+  "default": "AllowUnsupportedDBVersions=0"
+ },
+ {
+  "name": "ProxyLocalBuffer",
+  "desc": " Proxy will keep data locally for N hours, even if the data have already been synced with the server. This parameter may be used if local data will be used by third party applications.",
+  "mandatory": "no",
+  "range": "0-720",
+  "default": "ProxyLocalBuffer=0"
+ },
+ {
+  "name": "ProxyOfflineBuffer",
+  "desc": " Proxy will keep data for N hours in case if no connectivity with Zabbix Server. Older data will be lost.",
+  "mandatory": "no",
+  "range": "1-720",
+  "default": "ProxyOfflineBuffer=1"
+ },
+ {
+  "name": "ProxyBufferMode",
+  "desc": " Specifies history, discovery and auto registration data storage mechanism:",
+  "mandatory": "no",
+  "range": "",
+  "default": "ProxyBufferMode=disk"
+ },
+ {
+  "name": "ProxyMemoryBufferSize",
+  "desc": " Size of shared memory cache for collected history, discovery and auto registration data, in bytes. If enabled (not zero) proxy will keep history discovery and auto registration data in memory unless cache is full or stored records are older than defined ProxyMemoryBufferAge. This parameter cannot be used together with ProxyLocalBuffer parameter.",
+  "mandatory": "no",
+  "range": "0,128K-2G",
+  "default": "ProxyMemoryBufferSize=0"
+ },
+ {
+  "name": "ProxyMemoryBufferAge",
+  "desc": " Maximum age of data in proxy memory buffer, in seconds. When enabled (not zero) and records in proxy memory buffer are older, then it forces proxy buffer to switch to database mode until all records are uploaded to server. This parameter must be less or equal to ProxyOfflineBuffer parameter (note different units).",
+  "mandatory": "no",
+  "range": "0,600-864000",
+  "default": "ProxyMemoryBufferAge=0"
+ },
+ {
+  "name": "ConfigFrequency",
+  "desc": " How often proxy retrieves configuration data from Zabbix Server in seconds. For a proxy in the passive mode this parameter will be ignored.",
+  "mandatory": "no",
+  "range": "",
+  "default": ""
+ },
+ {
+  "name": "ProxyConfigFrequency",
+  "desc": " How often proxy retrieves configuration data from Zabbix Server in seconds. For a proxy in the passive mode this parameter will be ignored.",
+  "mandatory": "no",
+  "range": "1-3600*24*7",
+  "default": "ProxyConfigFrequency=10"
+ },
+ {
+  "name": "DataSenderFrequency",
+  "desc": " Proxy will send collected data to the Server every N seconds. For a proxy in the passive mode this parameter will be ignored.",
+  "mandatory": "no",
+  "range": "1-3600",
+  "default": "DataSenderFrequency=1"
+ },
+ {
+  "name": "StartPollers",
+  "desc": " Number of pre-forked instances of pollers.",
+  "mandatory": "no",
+  "range": "0-1000",
+  "default": "StartPollers=5"
+ },
+ {
+  "name": "StartAgentPollers",
+  "desc": " Number of pre-forked instances of asynchronous Zabbix agent pollers. Also see MaxConcurrentChecksPerPoller.",
+  "mandatory": "no",
+  "range": "0-1000",
+  "default": "StartAgentPollers=1"
+ },
+ {
+  "name": "StartHTTPAgentPollers",
+  "desc": " Number of pre-forked instances of asynchronous HTTP agent pollers. Also see MaxConcurrentChecksPerPoller.",
+  "mandatory": "no",
+  "range": "0-1000",
+  "default": "StartHTTPAgentPollers=1"
+ },
+ {
+  "name": "StartSNMPPollers",
+  "desc": " Number of pre-forked instances of asynchronous SNMP pollers. Also see MaxConcurrentChecksPerPoller.",
+  "mandatory": "no",
+  "range": "0-1000",
+  "default": "StartSNMPPollers=1"
+ },
+ {
+  "name": "MaxConcurrentChecksPerPoller",
+  "desc": " Maximum number of asynchronous checks that can be executed at once by each HTTP agent poller or agent poller.",
+  "mandatory": "no",
+  "range": "1-1000",
+  "default": "MaxConcurrentChecksPerPoller=1000"
+ },
+ {
+  "name": "StartIPMIPollers",
+  "desc": " Number of pre-forked instances of IPMI pollers.",
+  "mandatory": "no",
+  "range": "0-1000",
+  "default": "StartIPMIPollers=0"
+ },
+ {
+  "name": "StartPreprocessors",
+  "desc": " Number of pre-started instances of preprocessing worker threads should be set to no less than the available CPU core count. More workers should be set if preprocessing is not CPU-bound and has lots of network requests.",
+  "mandatory": "no",
+  "range": "1-1000",
+  "default": "StartPreprocessors=16"
+ },
+ {
+  "name": "StartPollersUnreachable",
+  "desc": " Number of pre-forked instances of pollers for unreachable hosts (including IPMI and Java). At least one poller for unreachable hosts must be running if regular, IPMI or Java pollers are started.",
+  "mandatory": "no",
+  "range": "0-1000",
+  "default": "StartPollersUnreachable=1"
+ },
+ {
+  "name": "StartTrappers",
+  "desc": " Number of pre-forked instances of trappers. Trappers accept incoming connections from Zabbix sender and active agents.",
+  "mandatory": "no",
+  "range": "0-1000",
+  "default": "StartTrappers=5"
+ },
+ {
+  "name": "StartPingers",
+  "desc": " Number of pre-forked instances of ICMP pingers.",
+  "mandatory": "no",
+  "range": "0-1000",
+  "default": "StartPingers=1"
+ },
+ {
+  "name": "StartDiscoverers",
+  "desc": " Number of pre-started instances of discovery workers.",
+  "mandatory": "no",
+  "range": "0-1000",
+  "default": "StartDiscoverers=5"
+ },
+ {
+  "name": "StartHTTPPollers",
+  "desc": " Number of pre-forked instances of HTTP pollers.",
+  "mandatory": "no",
+  "range": "0-1000",
+  "default": "StartHTTPPollers=1"
+ },
+ {
+  "name": "JavaGateway",
+  "desc": " IP address (or hostname) of Zabbix Java gateway. Only required if Java pollers are started.",
+  "mandatory": "no",
+  "range": "",
+  "default": "JavaGateway="
+ },
+ {
+  "name": "JavaGatewayPort",
+  "desc": " Port that Zabbix Java gateway listens on.",
+  "mandatory": "no",
+  "range": "1024-32767",
+  "default": "JavaGatewayPort=10052"
+ },
+ {
+  "name": "StartJavaPollers",
+  "desc": " Number of pre-forked instances of Java pollers.",
+  "mandatory": "no",
+  "range": "0-1000",
+  "default": "StartJavaPollers=0"
+ },
+ {
+  "name": "StartVMwareCollectors",
+  "desc": " Number of pre-forked vmware collector instances.",
+  "mandatory": "no",
+  "range": "0-250",
+  "default": "StartVMwareCollectors=0"
+ },
+ {
+  "name": "VMwareFrequency",
+  "desc": " How often Zabbix will connect to VMware service to obtain a new data.",
+  "mandatory": "no",
+  "range": "10-86400",
+  "default": "VMwareFrequency=60"
+ },
+ {
+  "name": "VMwarePerfFrequency",
+  "desc": " How often Zabbix will connect to VMware service to obtain performance data.",
+  "mandatory": "no",
+  "range": "10-86400",
+  "default": "VMwarePerfFrequency=60"
+ },
+ {
+  "name": "VMwareCacheSize",
+  "desc": " Size of VMware cache, in bytes. Shared memory size for storing VMware data. Only used if VMware collectors are started.",
+  "mandatory": "no",
+  "range": "256K-2G",
+  "default": "VMwareCacheSize=8M"
+ },
+ {
+  "name": "VMwareTimeout",
+  "desc": " Specifies how many seconds vmware collector waits for response from VMware service.",
+  "mandatory": "no",
+  "range": "1-300",
+  "default": "VMwareTimeout=10"
+ },
+ {
+  "name": "SNMPTrapperFile",
+  "desc": " Temporary file used for passing data from SNMP trap daemon to the proxy. Must be the same as in zabbix_trap_receiver.pl or SNMPTT configuration file.",
+  "mandatory": "no",
+  "range": "",
+  "default": "SNMPTrapperFile=/tmp/zabbix_traps.tmp"
+ },
+ {
+  "name": "StartSNMPTrapper",
+  "desc": " If 1, SNMP trapper process is started.",
+  "mandatory": "no",
+  "range": "0-1",
+  "default": "StartSNMPTrapper=0"
+ },
+ {
+  "name": "ListenIP",
+  "desc": " List of comma delimited IP addresses that the trapper should listen on. Trapper will listen on all network interfaces if this parameter is missing.",
+  "mandatory": "no",
+  "range": "",
+  "default": "ListenIP=0.0.0.0"
+ },
+ {
+  "name": "HousekeepingFrequency",
+  "desc": " How often Zabbix will perform housekeeping procedure (in hours). Housekeeping is removing outdated information from the database. To prevent Housekeeper from being overloaded, no more than 4 times HousekeepingFrequency hours of outdated information are deleted in one housekeeping cycle. To lower load on proxy startup housekeeping is postponed for 30 minutes after proxy start. With HousekeepingFrequency=0 the housekeeper can be only executed using the runtime control option.",
+  "mandatory": "no",
+  "range": "0-24",
+  "default": "HousekeepingFrequency=1"
+ },
+ {
+  "name": "CacheSize",
+  "desc": " Size of configuration cache, in bytes. Shared memory size, for storing hosts and items data.",
+  "mandatory": "no",
+  "range": "128K-64G",
+  "default": "CacheSize=8M"
+ },
+ {
+  "name": "StartDBSyncers",
+  "desc": " Number of pre-forked instances of DB Syncers.",
+  "mandatory": "no",
+  "range": "1-100",
+  "default": "StartDBSyncers=4"
+ },
+ {
+  "name": "HistoryCacheSize",
+  "desc": " Size of history cache, in bytes. Shared memory size for storing history data.",
+  "mandatory": "no",
+  "range": "128K-2G",
+  "default": "HistoryCacheSize=16M"
+ },
+ {
+  "name": "HistoryIndexCacheSize",
+  "desc": " Size of history index cache, in bytes. Shared memory size for indexing history cache.",
+  "mandatory": "no",
+  "range": "128K-2G",
+  "default": "HistoryIndexCacheSize=4M"
+ },
+ {
+  "name": "Timeout",
+  "desc": " Specifies how long to wait (in seconds) for establishing connection and exchanging data with Zabbix server, agent, web service, and for SNMP checks (except SNMP `walk[OID]` and `get[OID]` items) and `icmpping[*]` item.",
+  "mandatory": "no",
+  "range": "1-30",
+  "default": "Timeout=3"
+ },
+ {
+  "name": "TrapperTimeout",
+  "desc": " Specifies timeout in seconds for:",
+  "mandatory": "no",
+  "range": "1-300",
+  "default": "TrapperTimeout=300"
+ },
+ {
+  "name": "UnreachablePeriod",
+  "desc": " After how many seconds of unreachability treat a host as unavailable.",
+  "mandatory": "no",
+  "range": "1-3600",
+  "default": "UnreachablePeriod=45"
+ },
+ {
+  "name": "UnavailableDelay",
+  "desc": " How often host is checked for availability during the unavailability period, in seconds.",
+  "mandatory": "no",
+  "range": "1-3600",
+  "default": "UnavailableDelay=60"
+ },
+ {
+  "name": "UnreachableDelay",
+  "desc": " How often host is checked for availability during the unreachability period, in seconds.",
+  "mandatory": "no",
+  "range": "1-3600",
+  "default": "UnreachableDelay=15"
+ },
+ {
+  "name": "StartODBCPollers",
+  "desc": " Number of pre-forked ODBC poller instances.",
+  "mandatory": "no",
+  "range": "0-1000",
+  "default": "StartODBCPollers=1"
+ },
+ {
+  "name": "ExternalScripts",
+  "desc": " Full path to location of external scripts. Default depends on compilation options. To see the default path run command \"zabbix_proxy --help\".",
+  "mandatory": "no",
+  "range": "",
+  "default": "ExternalScripts=${datadir}/zabbix/externalscripts"
+ },
+ {
+  "name": "FpingLocation",
+  "desc": " Location of fping. Make sure that fping binary has root ownership and SUID flag set.",
+  "mandatory": "no",
+  "range": "",
+  "default": "FpingLocation=/usr/sbin/fping"
+ },
+ {
+  "name": "Fping6Location",
+  "desc": " Location of fping6. Make sure that fping6 binary has root ownership and SUID flag set. Make empty if your fping utility is capable to process IPv6 addresses.",
+  "mandatory": "no",
+  "range": "",
+  "default": "Fping6Location=/usr/sbin/fping6"
+ },
+ {
+  "name": "SSHKeyLocation",
+  "desc": " Location of public and private keys for SSH checks and actions.",
+  "mandatory": "no",
+  "range": "",
+  "default": "SSHKeyLocation="
+ },
+ {
+  "name": "LogSlowQueries",
+  "desc": " How long a database query may take before being logged (in milliseconds). Only works if DebugLevel set to 3 or 4. 0 - don't log slow queries.",
+  "mandatory": "no",
+  "range": "1-3600000",
+  "default": "LogSlowQueries=0"
+ },
+ {
+  "name": "TmpDir",
+  "desc": " Temporary directory.",
+  "mandatory": "no",
+  "range": "",
+  "default": "TmpDir=/tmp"
+ },
+ {
+  "name": "AllowRoot",
+  "desc": " Allow the proxy to run as 'root'. If disabled and the proxy is started by 'root', the proxy will try to switch to the user specified by the User configuration option instead. Has no effect if started under a regular user. 0 - do not allow 1 - allow",
+  "mandatory": "no",
+  "range": "",
+  "default": "AllowRoot=0"
+ },
+ {
+  "name": "User",
+  "desc": " Drop privileges to a specific, existing user on the system. Only has effect if run as 'root' and AllowRoot is disabled.",
+  "mandatory": "no",
+  "range": "",
+  "default": "User=zabbix"
+ },
+ {
+  "name": "SSLCertLocation",
+  "desc": " Location of SSL client certificates. This parameter is used in web monitoring and for communication with Vault. Default depends on compilation options. To see the default path run command \"zabbix_proxy --help\".",
+  "mandatory": "no",
+  "range": "",
+  "default": "SSLCertLocation=${datadir}/zabbix/ssl/certs"
+ },
+ {
+  "name": "SSLKeyLocation",
+  "desc": " Location of private keys for SSL client certificates. This parameter is used in web monitoring and for communication with Vault. Default depends on compilation options. To see the default path run command \"zabbix_proxy --help\".",
+  "mandatory": "no",
+  "range": "",
+  "default": "SSLKeyLocation=${datadir}/zabbix/ssl/keys"
+ },
+ {
+  "name": "SSLCALocation",
+  "desc": " Location of certificate authority (CA) files for SSL server certificate verification. If not set, system-wide directory will be used. This parameter is used in web monitoring, HTTP agent items and for communication with Vault.",
+  "mandatory": "no",
+  "range": "",
+  "default": "SSLCALocation="
+ },
+ {
+  "name": "LoadModulePath",
+  "desc": " Full path to location of proxy modules. Default depends on compilation options. To see the default path run command \"zabbix_proxy --help\".",
+  "mandatory": "no",
+  "range": "",
+  "default": "LoadModulePath=${libdir}/modules"
+ },
+ {
+  "name": "LoadModule",
+  "desc": " Module to load at proxy startup. Modules are used to extend functionality of the proxy. Formats: Either the module must be located in directory specified by LoadModulePath or the path must precede the module name. If the preceding path is absolute (starts with '/') then LoadModulePath is ignored. It is allowed to include multiple LoadModule parameters.",
+  "mandatory": "no",
+  "range": "",
+  "default": "LoadModule="
+ },
+ {
+  "name": "StatsAllowedIP",
+  "desc": " List of comma delimited IP addresses, optionally in CIDR notation, or DNS names of external Zabbix instances. Stats request will be accepted only from the addresses listed here. If this parameter is not set no stats requests will be accepted. If IPv6 support is enabled then '127.0.0.1', '::127.0.0.1', '::ffff:127.0.0.1' are treated equally and '::/0' will allow any IPv4 or IPv6 address. '0.0.0.0/0' can be used to allow any IPv4 address.",
+  "mandatory": "no",
+  "range": "",
+  "default": "StatsAllowedIP="
+ },
+ {
+  "name": "TLSConnect",
+  "desc": " How the proxy should connect to Zabbix server. Used for an active proxy, ignored on a passive proxy. Only one value can be specified:",
+  "mandatory": "yes, if TLS certificate or PSK parameters are defined (even for 'unencrypted' connection)",
+  "range": "",
+  "default": "TLSConnect=unencrypted"
+ },
+ {
+  "name": "TLSAccept",
+  "desc": " What incoming connections to accept from Zabbix server. Used for a passive proxy, ignored on an active proxy. Multiple values can be specified, separated by comma:",
+  "mandatory": "yes, if TLS certificate or PSK parameters are defined (even for 'unencrypted' connection)",
+  "range": "",
+  "default": "TLSAccept=unencrypted"
+ },
+ {
+  "name": "TLSCAFile",
+  "desc": " Full pathname of a file containing the top-level CA(s) certificates for peer certificate verification.",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSCAFile="
+ },
+ {
+  "name": "TLSCRLFile",
+  "desc": " Full pathname of a file containing revoked certificates.",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSCRLFile="
+ },
+ {
+  "name": "TLSServerCertIssuer",
+  "desc": "",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSServerCertIssuer="
+ },
+ {
+  "name": "TLSServerCertSubject",
+  "desc": "",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSServerCertSubject="
+ },
+ {
+  "name": "TLSCertFile",
+  "desc": " Full pathname of a file containing the proxy certificate or certificate chain.",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSCertFile="
+ },
+ {
+  "name": "TLSKeyFile",
+  "desc": " Full pathname of a file containing the proxy private key.",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSKeyFile="
+ },
+ {
+  "name": "TLSPSKIdentity",
+  "desc": " Unique, case sensitive string used to identify the pre-shared key.",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSPSKIdentity="
+ },
+ {
+  "name": "TLSPSKFile",
+  "desc": " Full pathname of a file containing the pre-shared key.",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSPSKFile="
+ },
+ {
+  "name": "TLSCipherCert13",
+  "desc": " Cipher string for OpenSSL 1.1.1 or newer in TLS 1.3. Override the default ciphersuite selection criteria for certificate-based encryption.",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSCipherCert13="
+ },
+ {
+  "name": "TLSCipherCert",
+  "desc": " GnuTLS priority string or OpenSSL (TLS 1.2) cipher string. Override the default ciphersuite selection criteria for certificate-based encryption. Example for GnuTLS: Example for OpenSSL:",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSCipherCert="
+ },
+ {
+  "name": "TLSCipherPSK13",
+  "desc": " Cipher string for OpenSSL 1.1.1 or newer in TLS 1.3. Override the default ciphersuite selection criteria for PSK-based encryption. Example:",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSCipherPSK13="
+ },
+ {
+  "name": "TLSCipherPSK",
+  "desc": " GnuTLS priority string or OpenSSL (TLS 1.2) cipher string. Override the default ciphersuite selection criteria for PSK-based encryption. Example for GnuTLS: Example for OpenSSL:",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSCipherPSK="
+ },
+ {
+  "name": "TLSCipherAll13",
+  "desc": " Cipher string for OpenSSL 1.1.1 or newer in TLS 1.3. Override the default ciphersuite selection criteria for certificate- and PSK-based encryption. Example:",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSCipherAll13="
+ },
+ {
+  "name": "TLSCipherAll",
+  "desc": " GnuTLS priority string or OpenSSL (TLS 1.2) cipher string. Override the default ciphersuite selection criteria for certificate- and PSK-based encryption. Example for GnuTLS: Example for OpenSSL:",
+  "mandatory": "no",
+  "range": "",
+  "default": "TLSCipherAll="
+ },
+ {
+  "name": "DBTLSConnect",
+  "desc": " Setting this option enforces to use TLS connection to database. required    - connect using TLS verify_ca   - connect using TLS and verify certificate verify_full - connect using TLS, verify certificate and verify that database identity specified by DBHost On MySQL starting from 5.7.11 and PostgreSQL following values are supported: \"required\", \"verify_ca\" and \"verify_full\". On MariaDB starting from version 10.2.6 \"required\" and \"verify_full\" values are supported.",
+  "mandatory": "no",
+  "range": "",
+  "default": "DBTLSConnect="
+ },
+ {
+  "name": "DBTLSCAFile",
+  "desc": " Full pathname of a file containing the top-level CA(s) certificates for database certificate verification. Supported only for MySQL and PostgreSQL",
+  "mandatory": "no",
+  "range": "",
+  "default": "DBTLSCAFile="
+ },
+ {
+  "name": "DBTLSCertFile",
+  "desc": " Full pathname of file containing Zabbix proxy certificate for authenticating to database. Supported only for MySQL and PostgreSQL",
+  "mandatory": "no",
+  "range": "",
+  "default": "DBTLSCertFile="
+ },
+ {
+  "name": "DBTLSKeyFile",
+  "desc": " Full pathname of file containing the private key for authenticating to database. Supported only for MySQL and PostgreSQL",
+  "mandatory": "no",
+  "range": "",
+  "default": "DBTLSKeyFile="
+ },
+ {
+  "name": "DBTLSCipher",
+  "desc": " The list of encryption ciphers that Zabbix proxy permits for TLS protocols up through TLSv1.2 Supported only for MySQL Mandatory no DBTLSCipher=",
+  "mandatory": "",
+  "range": "",
+  "default": "DBTLSCipher="
+ },
+ {
+  "name": "DBTLSCipher13",
+  "desc": " The list of encryption ciphersuites that Zabbix proxy permits for TLSv1.3 protocol Supported only for MySQL, starting from version 8.0.16 Mandatory no DBTLSCipher13=",
+  "mandatory": "",
+  "range": "",
+  "default": "DBTLSCipher13="
+ },
+ {
+  "name": "Vault",
+  "desc": " Specifies vault:",
+  "mandatory": "no",
+  "range": "",
+  "default": "Vault=HashiCorp"
+ },
+ {
+  "name": "VaultToken",
+  "desc": " Vault authentication token that should have been generated exclusively for Zabbix proxy with read only permission to path specified in optional VaultDBPath configuration parameter. It is an error if VaultToken and VAULT_TOKEN environment variable are defined at the same time.",
+  "mandatory": "no",
+  "range": "",
+  "default": "VaultToken="
+ },
+ {
+  "name": "VaultURL",
+  "desc": " Vault server HTTP[S] URL. System-wide CA certificates directory will be used if SSLCALocation is not specified.",
+  "mandatory": "no",
+  "range": "",
+  "default": "VaultURL=https://127.0.0.1:8200"
+ },
+ {
+  "name": "VaultPrefix",
+  "desc": " Custom prefix for Vault path or query depending on the Vault. Most suitable defaults will be used if not specified. Note that 'data' is automatically appended after mountpoint for HashiCorp if VaultPrefix is not specified. Example prefix for HashiCorp: Example prefix for CyberArk:",
+  "mandatory": "no",
+  "range": "",
+  "default": "VaultPrefix="
+ },
+ {
+  "name": "VaultDBPath",
+  "desc": " Vault path or query depending on the Vault from where credentials for database will be retrieved by keys. Keys used for HashiCorp are 'password' and 'username'. Keys used for CyberArk are 'Content' and 'UserName'. This option can only be used if DBUser and DBPassword are not specified.",
+  "mandatory": "no",
+  "range": "",
+  "default": "VaultDBPath="
+ },
+ {
+  "name": "VaultTLSCertFile",
+  "desc": " Name of the SSL certificate file used for client authentication. The certificate file must be in PEM1 format. If the certificate file contains also the private key, leave the SSL key file field empty. The directory containing this file is specified by configuration parameter SSLCertLocation.",
+  "mandatory": "no",
+  "range": "",
+  "default": "VaultTLSCertFile="
+ },
+ {
+  "name": "VaultTLSKeyFile",
+  "desc": " Name of the SSL private key file used for client authentication. The private key file must be in PEM1 format. The directory containing this file is specified by configuration parameter SSLKeyLocation.",
+  "mandatory": "no",
+  "range": "",
+  "default": "VaultTLSKeyFile="
+ },
+ {
+  "name": "ListenBacklog",
+  "desc": "",
+  "mandatory": "no",
+  "range": "0 - INT_MAX (depends on system, too large values may be silently truncated to implementation-specified maximum)",
+  "default": "ListenBacklog="
+ },
+ {
+  "name": "WebDriverURL",
+  "desc": " WebDriver interface HTTP[S] URL. For example http://localhost:4444 used with Selenium WebDriver standalone server.",
+  "mandatory": "no",
+  "range": "",
+  "default": "WebDriverURL="
+ },
+ {
+  "name": "StartBrowserPollers",
+  "desc": " Number of pre-forked instances of browser item pollers.",
+  "mandatory": "no",
+  "range": "0-1000",
+  "default": "StartBrowserPollers=1"
+ },
+ {
+  "name": "Include",
+  "desc": " You may include individual files or all files in a directory in the configuration file. Installing Zabbix will create include directory in /usr/local/etc, unless modified during the compile time.",
+  "mandatory": "no",
+  "range": "",
+  "default": "Include="
+ }
+]
